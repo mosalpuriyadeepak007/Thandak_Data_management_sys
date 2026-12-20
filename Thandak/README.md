@@ -14,6 +14,7 @@ npm run dev
 - Browse KPI summaries, contract-value and customer-growth charts, service status, and customer data from the overview.
 - Open each workbook-aligned data area from the horizontal navigation.
 - Search the visible records and add rows using the selected sheet's fields.
+- Add multiple AC units to one contract or installation bill; each unit tracks its model and serial numbers (including separate indoor and outdoor details for installations).
 - Open a contract from its ID to view customer, contract, service, product, installation, and note details.
 - Warranty contracts schedule three evenly spaced services per contract year; AMC contracts schedule four. Each visit can be updated with its technician, assigned date, closure date, status, and notes.
 - Use the responsive, horizontally scrollable navigation on smaller screens.

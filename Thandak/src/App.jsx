@@ -3,6 +3,7 @@ import DataTable from './components/DataTable'
 import Dashboard from './components/Dashboard'
 import ContractDetails from './components/ContractDetails'
 import RecordModal from './components/RecordModal'
+import RecordInfoModal from './components/RecordInfoModal'
 import TopNavigation from './components/TopNavigation'
 import { createServiceSchedule, initialRecords, workbookSections } from './data/crmData'
 import './App.css'
@@ -13,6 +14,7 @@ function App() {
   const [query, setQuery] = useState('')
   const [recordModal, setRecordModal] = useState(null)
   const [selectedContractId, setSelectedContractId] = useState('')
+  const [selectedRecord, setSelectedRecord] = useState(null)
   const [notice, setNotice] = useState('')
 
   const activeSection = workbookSections.find((section) => section.title === activeView)
@@ -57,6 +59,7 @@ function App() {
 
   function handleNavigate(view) {
     setSelectedContractId('')
+    setSelectedRecord(null)
     setActiveView(view)
   }
 
@@ -66,7 +69,9 @@ function App() {
     : null
   const selectedProducts = selectedContract
     ? records.products.filter((product) =>
-      product.serial_no === selectedContract.serial_number || product.model_no === selectedContract.model_number,
+      (selectedContract.units || []).some((unit) =>
+        product.serial_no === unit.serial_number || product.model_no === unit.model_number,
+      ) || product.serial_no === selectedContract.serial_number || product.model_no === selectedContract.model_number,
     )
     : []
   const selectedInstallations = selectedContract
@@ -111,7 +116,10 @@ function App() {
             rows={records[activeSection.key]}
             query={query}
             onCreate={() => openRecordModal(activeSection.key)}
-            onSelectRecord={(contract) => setSelectedContractId(contract.contra_id)}
+            onSelectRecord={['customers', 'contracts', 'employees', 'installations'].includes(activeSection.key)
+              ? (record) => setSelectedRecord({ section: activeSection, record })
+              : undefined}
+            onOpenContract={(contract) => setSelectedContractId(contract.contra_id)}
             onEditRecord={activeSection.key === 'services' ? (service) => openRecordModal('services', service) : undefined}
           />
         )}
@@ -123,6 +131,13 @@ function App() {
           initialValues={recordModal.initialValues}
           onClose={() => setRecordModal(null)}
           onSubmit={handleSaveRecord}
+        />
+      )}
+      {selectedRecord && (
+        <RecordInfoModal
+          section={selectedRecord.section}
+          record={selectedRecord.record}
+          onClose={() => setSelectedRecord(null)}
         />
       )}
     </div>

@@ -2,7 +2,7 @@ function formatColumn(column) {
   return column.replaceAll('_', ' ').replace(/\.$/, '').replace(/\b\w/g, (letter) => letter.toUpperCase())
 }
 
-function DataTable({ section, rows, query, onCreate, onSelectRecord, onEditRecord, compact = false }) {
+function DataTable({ section, rows, query, onCreate, onSelectRecord, onOpenContract, onEditRecord, compact = false }) {
   const visibleRows = rows.filter((row) =>
     Object.values(row).join(' ').toLowerCase().includes(query.toLowerCase()),
   )
@@ -34,11 +34,29 @@ function DataTable({ section, rows, query, onCreate, onSelectRecord, onEditRecor
             </thead>
             <tbody>
               {visibleRows.map((row, index) => (
-                <tr key={`${row[section.columns[0]] || 'record'}-${index}`}>
+                <tr
+                  key={`${row[section.columns[0]] || 'record'}-${index}`}
+                  className={onSelectRecord ? 'selectable-row' : undefined}
+                  onClick={onSelectRecord ? () => onSelectRecord(row) : undefined}
+                  onKeyDown={onSelectRecord ? (event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault()
+                      onSelectRecord(row)
+                    }
+                  } : undefined}
+                  tabIndex={onSelectRecord ? 0 : undefined}
+                  aria-label={onSelectRecord ? `View ${section.title} record` : undefined}
+                >
                   {section.columns.map((column) => (
-                    <td key={column}>
+                    <td
+                      key={column}
+                      className={section.key === 'installations' && ['IDU_model_no.', 'IDU_Serial_no.', 'ODU_model_no.', 'ODU_Serial_no.'].includes(column) ? 'installation-unit-cell' : undefined}
+                    >
                       {section.key === 'contracts' && column === 'contra_id' && onSelectRecord ? (
-                        <button className="record-link" onClick={() => onSelectRecord(row)}>{row[column]}</button>
+                        <button className="record-link" onClick={(event) => {
+                          event.stopPropagation()
+                          onOpenContract(row)
+                        }}>{row[column]}</button>
                       ) : row[column] || '—'}
                     </td>
                   ))}

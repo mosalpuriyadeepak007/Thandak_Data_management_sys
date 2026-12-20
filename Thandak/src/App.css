@@ -64,8 +64,11 @@ button { cursor: pointer; }
 .data-table { width: 100%; border-collapse: collapse; text-align: left; }
 .data-table th { height: 39px; padding: 0 12px; border-bottom: 1px solid #edf1ed; background: #fafcf9; color: #859188; font-size: 9px; font-weight: 700; letter-spacing: .4px; white-space: nowrap; }
 .data-table td { height: 49px; padding: 9px 12px; border-bottom: 1px solid #f0f3f0; color: #5e6d62; font-size: 10px; white-space: nowrap; }
+.data-table td.installation-unit-cell { height: auto; white-space: pre-line; }
 .data-table tbody tr:last-child td { border-bottom: 0; }
 .data-table tbody tr:hover { background: rgba(242, 248, 242, .56); }
+.data-table tbody tr.selectable-row { cursor: pointer; }
+.data-table tbody tr.selectable-row:focus-visible { outline: 2px solid #6f9877; outline-offset: -2px; }
 .empty-row { height: 100px !important; color: #9aa49c !important; text-align: center; }
 .table-footer { display: flex; min-height: 43px; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px; border-top: 1px solid #edf1ed; color: #8e9991; font-size: 9px; }
 .table-footer strong { color: #536258; }
@@ -93,7 +96,29 @@ button { cursor: pointer; }
 .form-grid input:focus { border-color: #9fc7a7; outline: 3px solid rgba(90, 148, 105, .1); }
 .required-mark, .form-error { color: #b35345; }
 .form-error { margin: 12px 0 0; font-size: 11px; }
+.unit-editor { display: grid; gap: 10px; margin-top: 18px; }
+.unit-editor-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.unit-editor-heading > div { display: flex; flex-direction: column; gap: 4px; }
+.unit-editor-heading strong { color: #405044; font-size: 11px; }
+.unit-editor-heading span { color: #929e95; font-size: 9px; }
+.unit-editor-row { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 12px; border: 1px solid #e8eee8; border-radius: 9px; }
+.unit-editor-row legend { padding: 0 5px; color: #77847a; font-size: 9px; }
+.unit-editor-row label { display: grid; gap: 6px; color: #647168; font-size: 10px; font-weight: 600; }
+.unit-editor-row input { width: 100%; height: 36px; padding: 0 9px; border: 1px solid #e3e9e3; border-radius: 8px; background: #fcfdfc; color: #344239; font-size: 11px; }
+.unit-remove { justify-self: start; }
 .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 21px; padding-top: 15px; border-top: 1px solid #edf1ed; }
+.record-info-modal { width: min(760px, 100%); }
+.record-info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; overflow: hidden; border: 1px solid #edf1ed; border-radius: 10px; background: #edf1ed; }
+.record-info-field { display: flex; min-width: 0; flex-direction: column; gap: 7px; padding: 12px; background: #fff; }
+.record-info-field span, .record-info-pair span { color: #96a198; font-size: 9px; }
+.record-info-field strong, .record-info-pair strong { color: #4a5a4e; font-size: 10px; font-weight: 600; overflow-wrap: anywhere; white-space: pre-line; }
+.record-info-units { display: grid; gap: 10px; margin-top: 16px; }
+.record-info-units h3 { margin: 0; color: #34443a; font-family: Manrope, sans-serif; font-size: 13px; }
+.record-info-unit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 11px; border: 1px solid #edf1ed; border-radius: 9px; }
+.record-info-unit-title { grid-column: 1 / -1; color: #405044; font-size: 10px; }
+.record-info-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 9px; border: 1px solid #edf1ed; border-radius: 8px; }
+.record-info-pair > strong { grid-column: 1 / -1; color: #405044; }
+.record-info-pair > div { display: flex; min-width: 0; flex-direction: column; gap: 5px; }
 
 @media (max-width: 960px) {
   .app-header { padding-right: 18px; padding-left: 18px; }
@@ -179,6 +204,9 @@ button { cursor: pointer; }
 .detail-panel-heading > span { color: #89968c; font-size: 10px; }
 .contract-field-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; overflow: hidden; border: 1px solid #edf1ed; border-radius: 10px; background: #edf1ed; }
 .contract-field { display: flex; min-height: 66px; flex-direction: column; justify-content: center; gap: 7px; padding: 11px 13px; background: #fff; }
+.contract-unit-list { display: grid; gap: 8px; margin-top: 12px; }
+.contract-unit-row { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 11px 13px; border: 1px solid #edf1ed; border-radius: 9px; color: #657369; font-size: 10px; }
+.contract-unit-row strong { color: #405044; }
 .service-visit-table { min-width: 880px; }
 .service-visit-table th, .service-visit-table td { padding-right: 13px; padding-left: 13px; }
 .visit-status { display: inline-flex; padding: 4px 8px; border-radius: 20px; background: #edf4ed; color: #4b7653; font-size: 9px; }
@@ -195,6 +223,12 @@ button { cursor: pointer; }
 .installation-list { display: grid; gap: 10px; }
 .installation-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; padding: 12px; border: 1px solid #edf1ed; border-radius: 10px; }
 .installation-row > div { display: flex; flex-direction: column; gap: 6px; }
+.installation-row .installation-unit { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-top: 9px; border-top: 1px solid #edf1ed; }
+.installation-unit-title { grid-column: 1 / -1; color: #405044 !important; }
+.installation-equipment-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 10px; border: 1px solid #edf1ed; border-radius: 8px; }
+.installation-equipment-pair .equipment-type { grid-column: 1 / -1; color: #405044; }
+.installation-equipment-pair > div { display: flex; flex-direction: column; gap: 5px; }
+.installation-equipment-pair strong { line-height: 1.5; }
 .detail-empty { margin: 0; color: #98a39a; font-size: 10px; }
 .note-entry { padding: 13px 0; border-top: 1px solid #edf1ed; }
 .note-entry > span { color: #819087; font-size: 9px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; }

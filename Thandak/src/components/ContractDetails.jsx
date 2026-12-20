@@ -6,6 +6,9 @@ function ContractDetails({ contract, customer, products, installations, services
   const [activeTab, setActiveTab] = useState(detailTabs[0])
   const contractType = contract.Contra_type?.toLowerCase()
   const serviceCount = contractType === 'amc' ? '4' : contractType === 'warranty' ? '3' : null
+  const contractUnits = contract.units?.length
+    ? contract.units
+    : [{ model_number: contract.model_number, serial_number: contract.serial_number }]
 
   return (
     <section className="contract-details">
@@ -49,12 +52,19 @@ function ContractDetails({ contract, customer, products, installations, services
               ['Contract type', contract.Contra_type],
               ['Start date', contract.contra_start_date],
               ['End date', contract.contra_end_date],
-              ['Model number', contract.model_number],
-              ['Serial number', contract.serial_number],
-              ['Quantity', contract.qty],
+              ['AC units', contractUnits.length],
               ['Amount', contract.Amount],
               ['Payment status', contract.payment_status],
             ].map(([label, value]) => <div className="contract-field" key={label}><span>{label}</span><strong>{value || '—'}</strong></div>)}
+          </div>
+          <div className="contract-unit-list">
+            {contractUnits.map((unit, index) => (
+              <div className="contract-unit-row" key={`${unit.serial_number}-${index}`}>
+                <strong>AC unit {index + 1}</strong>
+                <span>Model: {unit.model_number || '—'}</span>
+                <span>Serial: {unit.serial_number || '—'}</span>
+              </div>
+            ))}
           </div>
         </section>
       )}
@@ -107,6 +117,26 @@ function ContractDetails({ contract, customer, products, installations, services
                   <div><span>Product</span><strong>{installation.product_type || '—'}</strong></div>
                   <div><span>Bill</span><strong>{installation['bill_no.'] || '—'}</strong></div>
                   <div><span>Bill date</span><strong>{installation.bill_date || '—'}</strong></div>
+                  {(installation.units?.length ? installation.units : [{
+                    'IDU_model_no.': installation['IDU_model_no.'],
+                    'IDU_Serial_no.': installation['IDU_Serial_no.'],
+                    'ODU_model_no.': installation['ODU_model_no.'],
+                    'ODU_Serial_no.': installation['ODU_Serial_no.'],
+                  }]).map((unit, unitIndex) => (
+                    <div className="installation-unit" key={`${unit['IDU_Serial_no.']}-${unitIndex}`}>
+                      <strong className="installation-unit-title">Unit {unitIndex + 1}</strong>
+                      {[
+                        ['IDU', unit['IDU_model_no.'], unit['IDU_Serial_no.']],
+                        ['ODU', unit['ODU_model_no.'], unit['ODU_Serial_no.']],
+                      ].map(([equipment, model, serial]) => (
+                        <div className="installation-equipment-pair" key={equipment}>
+                          <strong className="equipment-type">{equipment}</strong>
+                          <div><span>Model number</span><strong>{model || '—'}</strong></div>
+                          <div><span>Serial number</span><strong>{serial || '—'}</strong></div>
+                        </div>
+                      ))}
+                    </div>
+                  ))}
                 </div>
               ))}</div>
             ) : <p className="detail-empty">No installation record is linked to this customer.</p>}
