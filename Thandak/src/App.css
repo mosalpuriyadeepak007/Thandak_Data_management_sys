@@ -214,3 +214,52 @@ button { cursor: pointer; }
   .contract-field { min-height: 59px; padding: 9px; }
   .contract-field strong { font-size: 9px; }
 }
+
+.dashboard-analytics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 17px; }
+.trend-panel, .service-health-panel { min-width: 0; padding: 17px 18px 13px; }
+.trend-panel-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.trend-panel-heading h2 { margin: 0; color: #34443a; font-family: Manrope, sans-serif; font-size: 13px; }
+.trend-panel-heading p { margin: 5px 0 0; color: #929d95; font-size: 10px; }
+.trend-change { flex: 0 0 auto; padding: 5px 8px; border-radius: 20px; font-size: 9px; font-weight: 700; }
+.trend-change.positive { background: #eaf5ec; color: #3d8251; }
+.trend-change.negative { background: #fbefec; color: #ae6558; }
+.trend-change.neutral { background: #f0f3f0; color: #7d8a80; }
+.trend-chart { width: 100%; margin-top: 12px; }
+.trend-chart svg { display: block; width: 100%; overflow: visible; }
+.chart-grid-line { stroke: #edf1ed; stroke-dasharray: 4 5; stroke-width: 1; }
+.chart-axis-label { fill: #9aa49c; font-family: 'DM Sans', sans-serif; font-size: 10px; }
+.trend-line { fill: none; stroke: #4a9367; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.5px; }
+.trend-point { fill: #fff; stroke: #4a9367; stroke-width: 2.5px; }
+.trend-panel-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 1px; color: #77847a; font-size: 9px; }
+.trend-panel-footer > span { display: inline-flex; align-items: center; gap: 6px; }
+.trend-panel-footer i { width: 8px; height: 8px; border-radius: 50%; background: #4a9367; }
+.trend-panel-footer small { color: #a0aaa2; font-size: 9px; }
+.service-total-label { color: #7c8b80; font-size: 10px; }
+.service-health-content { display: flex; align-items: center; justify-content: center; gap: clamp(20px, 5vw, 55px); padding: 13px 10px 15px; }
+.service-donut { display: grid; width: 130px; height: 130px; flex: 0 0 auto; place-items: center; border-radius: 50%; }
+.service-donut > div { display: flex; width: 88px; height: 88px; flex-direction: column; align-items: center; justify-content: center; border: 1px solid #edf1ed; border-radius: 50%; background: #fff; }
+.service-donut strong { color: #304036; font-family: Manrope, sans-serif; font-size: 23px; line-height: 1.1; }
+.service-donut span { margin-top: 4px; color: #98a39a; font-size: 9px; }
+.service-legend { display: grid; min-width: 125px; flex: 1; gap: 10px; }
+.service-legend > div, .service-legend > div > span { display: flex; align-items: center; }
+.service-legend > div { justify-content: space-between; gap: 8px; color: #69766c; font-size: 10px; }
+.service-legend > div > span { gap: 7px; }
+.service-legend i { width: 8px; height: 8px; border-radius: 3px; }
+.service-legend strong { color: #46564a; font-size: 10px; }
+.service-alerts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 12px; border-top: 1px solid #edf1ed; }
+.service-alerts > div { display: flex; align-items: center; gap: 7px; color: #78847b; font-size: 9px; }
+.service-alerts strong { margin-left: auto; color: #45554a; font-size: 10px; }
+.alert-dot { width: 7px; height: 7px; border-radius: 50%; }
+.overdue-dot { background: #db8d72; }
+.unassigned-dot { background: #e2b665; }
+
+@media (max-width: 700px) {
+  .dashboard-analytics { grid-template-columns: 1fr; gap: 10px; }
+  .trend-panel, .service-health-panel { padding: 15px 13px 12px; }
+}
+@media (max-width: 420px) {
+  .service-health-content { gap: 18px; padding-right: 0; padding-left: 0; }
+  .service-donut { width: 108px; height: 108px; }
+  .service-donut > div { width: 74px; height: 74px; }
+  .service-donut strong { font-size: 20px; }
+}

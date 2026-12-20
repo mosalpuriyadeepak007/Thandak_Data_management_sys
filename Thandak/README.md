@@ -11,7 +11,7 @@ npm run dev
 
 ## Available workflows
 
-- Browse record totals and customer data from the overview.
+- Browse KPI summaries, contract-value and customer-growth charts, service status, and customer data from the overview.
 - Open each workbook-aligned data area from the horizontal navigation.
 - Search the visible records and add rows using the selected sheet's fields.
 - Open a contract from its ID to view customer, contract, service, product, installation, and note details.
